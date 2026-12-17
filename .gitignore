@@ -1,0 +1,20 @@
+# Secrets & local runtime data
+.env
+.env.*
+!.env.example
+data/
+
+# Rust
+target/
+
+# Frontend
+web/node_modules/
+web/dist/
+
+# Local AI agent plugins/cache
+.agents/
+graphify-out/.graphify_*
+
+# OS & editor
+.DS_Store
+*.swp
