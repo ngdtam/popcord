@@ -13,8 +13,7 @@ web/dist/
 
 # Local AI agent plugins/cache
 .agents/
-graphify-out/.graphify_*
-graphify-out/cache/
+graphify-out/
 
 # OS & editor
 .DS_Store
