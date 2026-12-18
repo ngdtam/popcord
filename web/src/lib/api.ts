@@ -144,6 +144,7 @@ export async function startPlayback(
   itemId: string,
   audioStreamIndex: number | undefined,
   hevcSupported: boolean,
+  maxBitrate?: number,
 ): Promise<PlaybackStartResult> {
   const res = await fetch('/api/playback/start', {
     method: 'POST',
@@ -155,6 +156,7 @@ export async function startPlayback(
       item_id: itemId,
       audio_stream_index: audioStreamIndex,
       hevc_supported: hevcSupported,
+      ...(maxBitrate !== undefined ? { max_bitrate: maxBitrate } : {}),
     }),
   });
   return parseJson<PlaybackStartResult>(res);

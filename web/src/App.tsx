@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AdminPanel } from './components/AdminPanel';
+import { BrandMark, IconAlert } from './components/Icons';
 import { LibraryBrowser } from './components/LibraryBrowser';
 import { PlayerView } from './components/PlayerView';
 import { SetupRequired } from './components/SetupRequired';
@@ -90,13 +91,11 @@ function ActivityApp() {
 
   if (bootState === 'loading') {
     return (
-      <main className="app-shell">
-        <section className="center-card">
-          <div className="brand">
-            <span className="brand-dot" aria-hidden="true" />
-            <span>Popcord</span>
-          </div>
-          <p>Connecting to Discord watch party...</p>
+      <main className="app-shell activity-shell">
+        <section className="abyss-splash" aria-busy="true">
+          <BrandMark size="lg" />
+          <div className="abyss-spinner" aria-hidden="true" />
+          <p className="abyss-splash-text">Connecting to watch party...</p>
         </section>
       </main>
     );
@@ -108,48 +107,39 @@ function ActivityApp() {
 
   if (bootState === 'error' || !session) {
     return (
-      <main className="app-shell">
-        <section className="center-card" role="alert">
+      <main className="app-shell activity-shell">
+        <section className="center-card abyss-card" role="alert">
+          <div className="brand">
+            <BrandMark size="lg" />
+            <span>Popcord</span>
+          </div>
           <h1>Could not join Popcord</h1>
-          <p>{bootError ?? 'Discord authorization was declined or failed.'}</p>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => setRetryTick((n) => n + 1)}
-          >
-            Retry
-          </button>
+          <div className="banner-inline banner-error">
+            <IconAlert />
+            <span>{bootError ?? 'Discord authorization was declined or failed.'}</span>
+          </div>
+          <div>
+            <button
+              type="button"
+              className="btn abyss-btn-primary"
+              onClick={() => setRetryTick((n) => n + 1)}
+            >
+              Retry
+            </button>
+          </div>
         </section>
       </main>
     );
   }
 
   return (
-    <div className="app-shell">
-      <header className="top-bar">
-        <div className="brand">
-          <span className="brand-dot" aria-hidden="true" />
-          <span>Popcord</span>
-        </div>
-        <div className="participants" aria-label="Connected participants">
-          {participants.map((p) => (
-            <span key={p.user_id} className="participant-chip">
-              {p.username}
-            </span>
-          ))}
-        </div>
-      </header>
-
-      {!wsConnected && (
-        <div className="banner" role="status">
-          Reconnecting to watch party...
-        </div>
-      )}
-
+    <div className="app-shell activity-shell">
       {playback ? (
         <PlayerView
           token={session.auth.session_token}
           playback={playback}
+          participants={participants}
+          wsConnected={wsConnected}
           serverOffsetMs={serverOffsetMs}
           restartNonce={restartNonce}
           onPlay={(position_ms) => socketRef.current?.send({ type: 'play', position_ms })}
@@ -174,6 +164,8 @@ function ActivityApp() {
       ) : (
         <LibraryBrowser
           token={session.auth.session_token}
+          participants={participants}
+          wsConnected={wsConnected}
           onSelectMedia={(sel) => socketRef.current?.send({ type: 'select_media', ...sel })}
         />
       )}
