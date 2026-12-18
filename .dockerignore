@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+target
+data
+web/node_modules
+web/dist
+graphify-out
+docs

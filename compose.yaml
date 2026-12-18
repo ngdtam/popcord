@@ -1,0 +1,31 @@
+services:
+  popcord:
+    build: .
+    container_name: popcord
+    restart: unless-stopped
+    ports:
+      # Public Discord Activity port (point cloudflared or reverse proxy here)
+      - "${PUBLIC_PORT:-8080}:8080"
+      # Local-only /admin port (keep bound to 127.0.0.1 or your LAN IP; never expose publicly)
+      - "${ADMIN_BIND_HOST:-127.0.0.1}:${ADMIN_PORT:-8081}:8081"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /data
+      PUBLIC_BIND_ADDR: 0.0.0.0:8080
+      ADMIN_BIND_ADDR: 0.0.0.0:8081
+    volumes:
+      - popcord_data:/data
+    # Production: uncomment to attach Popcord to your existing Jellyfin Docker network.
+    # networks:
+    #   - default
+    #   - jellyfin_net
+
+volumes:
+  popcord_data:
+
+# networks:
+#   jellyfin_net:
+#     external: true
+#     name: ${JELLYFIN_DOCKER_NETWORK:-jellyfin_default}
