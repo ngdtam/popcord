@@ -172,11 +172,16 @@ impl JellyfinClient {
     }
 }
 
-pub fn build_device_profile(hevc_supported: bool) -> Value {
+pub const DEFAULT_MAX_BITRATE: u64 = 6_000_000;
+const MIN_MAX_BITRATE: u64 = 1_000_000;
+const MAX_MAX_BITRATE: u64 = 20_000_000;
+
+pub fn build_device_profile(hevc_supported: bool, max_bitrate: u64) -> Value {
+    let bitrate = max_bitrate.clamp(MIN_MAX_BITRATE, MAX_MAX_BITRATE);
     let video_codec = if hevc_supported { "h264,hevc" } else { "h264" };
     json!({
         "Name": "Popcord Discord Activity",
-        "MaxStreamingBitrate": 20_000_000,
+        "MaxStreamingBitrate": bitrate,
         "DirectPlayProfiles": [],
         "TranscodingProfiles": [
             {
@@ -184,6 +189,7 @@ pub fn build_device_profile(hevc_supported: bool) -> Value {
                 "Type": "Video",
                 "VideoCodec": video_codec,
                 "AudioCodec": "aac",
+                "MaxAudioChannels": "2",
                 "Protocol": "hls",
                 "Context": "Streaming",
                 "SegmentLength": 6,
@@ -192,6 +198,20 @@ pub fn build_device_profile(hevc_supported: bool) -> Value {
                 "CopyTimestamps": true,
                 "EstimateContentLength": false,
                 "EnableMpegtsM2TsMode": false
+            }
+        ],
+        "CodecProfiles": [
+            {
+                "Type": "Audio",
+                "Codec": "aac",
+                "Conditions": [
+                    {
+                        "Condition": "LessThanEqual",
+                        "Property": "AudioBitrate",
+                        "Value": "192000",
+                        "IsRequired": false
+                    }
+                ]
             }
         ],
         "SubtitleProfiles": [
@@ -615,6 +635,8 @@ pub struct PlaybackStartRequest {
     pub audio_stream_index: Option<i32>,
     #[serde(default)]
     pub hevc_supported: bool,
+    #[serde(default)]
+    pub max_bitrate: Option<u64>,
 }
 
 #[derive(Debug, Serialize)]
@@ -674,7 +696,11 @@ pub async fn start_playback(
             .await;
     }
 
-    let profile = build_device_profile(req.hevc_supported);
+    let max_bitrate = req
+        .max_bitrate
+        .unwrap_or(DEFAULT_MAX_BITRATE)
+        .clamp(MIN_MAX_BITRATE, MAX_MAX_BITRATE);
+    let profile = build_device_profile(req.hevc_supported, max_bitrate);
     let item_id = req.item_id.clone();
     let audio_idx = req.audio_stream_index;
 
@@ -683,8 +709,10 @@ pub async fn start_playback(
             let mut body = json!({
                 "UserId": tok.jf_user_id,
                 "DeviceProfile": profile,
+                "MaxStreamingBitrate": max_bitrate,
                 "AllowVideoStreamCopy": true,
-                "AllowAudioStreamCopy": true,
+                // MKV 1ms timebase yields negative durations / missing PTS when copying HE-AAC into fMP4.
+                "AllowAudioStreamCopy": false,
                 "EnableDirectPlay": false,
                 "EnableDirectStream": true,
                 "EnableTranscoding": true,
@@ -902,14 +930,21 @@ mod tests {
 
     #[test]
     fn device_profile_disables_direct_play_enforces_fmp4_and_toggles_hevc() {
-        let no_hevc = build_device_profile(false);
+        let no_hevc = build_device_profile(false, DEFAULT_MAX_BITRATE);
+        assert_eq!(no_hevc["MaxStreamingBitrate"], 6_000_000);
         assert_eq!(no_hevc["DirectPlayProfiles"].as_array().unwrap().len(), 0);
         assert_eq!(no_hevc["TranscodingProfiles"][0]["Container"], "mp4");
         assert_eq!(no_hevc["TranscodingProfiles"][0]["Protocol"], "hls");
         assert_eq!(no_hevc["TranscodingProfiles"][0]["CopyTimestamps"], true);
         assert_eq!(no_hevc["TranscodingProfiles"][0]["VideoCodec"], "h264");
+        assert_eq!(no_hevc["TranscodingProfiles"][0]["MaxAudioChannels"], "2");
+        assert_eq!(no_hevc["CodecProfiles"][0]["Codec"], "aac");
+        assert_eq!(
+            no_hevc["CodecProfiles"][0]["Conditions"][0]["Value"],
+            "192000"
+        );
 
-        let with_hevc = build_device_profile(true);
+        let with_hevc = build_device_profile(true, DEFAULT_MAX_BITRATE);
         assert_eq!(
             with_hevc["TranscodingProfiles"][0]["VideoCodec"],
             "h264,hevc"

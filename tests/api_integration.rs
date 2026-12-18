@@ -33,6 +33,7 @@ async fn spawn_router(router: Router) -> String {
 #[derive(Clone, Default)]
 struct MockJellyfinState {
     deleted_encodings: Arc<Mutex<Vec<(String, String)>>>,
+    playback_info_bodies: Arc<Mutex<Vec<Value>>>,
     auth_calls: Arc<Mutex<usize>>,
     next_session_num: Arc<Mutex<usize>>,
     fail_once_401: Arc<Mutex<bool>>,
@@ -54,13 +55,14 @@ fn mock_jellyfin_router(state: MockJellyfinState) -> Router {
         .route(
             "/Items/{id}/PlaybackInfo",
             post(
-                |State(st): State<MockJellyfinState>, headers: HeaderMap| async move {
+                |State(st): State<MockJellyfinState>, headers: HeaderMap, Json(body): Json<Value>| async move {
                     if let Ok(mut fail) = st.fail_once_401.lock() {
                         if *fail {
                             *fail = false;
                             return (StatusCode::UNAUTHORIZED, Json(json!({}))).into_response();
                         }
                     }
+                    st.playback_info_bodies.lock().unwrap().push(body);
                     let mut n = st.next_session_num.lock().unwrap();
                     *n += 1;
                     let ps_id = format!("ps-{}", *n);
@@ -259,6 +261,16 @@ async fn playback_start_cleans_up_prior_encoding_rewrites_m3u8_and_recovers_from
 
     let deleted = jf_state.deleted_encodings.lock().unwrap().clone();
     assert_eq!(deleted, vec![("discord-u1".to_string(), "ps-1".to_string())]);
+
+    let playback_bodies = jf_state.playback_info_bodies.lock().unwrap().clone();
+    assert!(!playback_bodies.is_empty());
+    assert_eq!(playback_bodies[0]["AllowVideoStreamCopy"], true);
+    assert_eq!(playback_bodies[0]["AllowAudioStreamCopy"], false);
+    assert_eq!(playback_bodies[0]["MaxStreamingBitrate"], 6_000_000);
+    assert_eq!(
+        playback_bodies[0]["DeviceProfile"]["MaxStreamingBitrate"],
+        6_000_000
+    );
 
     // Fetch proxied playlist and verify api_key stripping & EXT-X-MAP rewrite.
     let m3u8_resp = app
