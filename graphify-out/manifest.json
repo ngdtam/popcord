@@ -1,0 +1,200 @@
+{
+  "Cargo.toml": {
+    "mtime": 1797542411.7885954,
+    "seen": 1797543085.1266282,
+    "ast_hash": "0bc4bf18088c2340ef9f40c4784bce8f",
+    "semantic_hash": ""
+  },
+  "compose.yaml": {
+    "mtime": 1797542762.1640582,
+    "seen": 1797543085.126631,
+    "ast_hash": "f51d48b19f63b7638e1bad7365ac87e4",
+    "semantic_hash": ""
+  },
+  "src/admin.rs": {
+    "mtime": 1797542587.2504342,
+    "seen": 1797543085.126633,
+    "ast_hash": "d24a5c3db454f09b52e103145644d8e7",
+    "semantic_hash": ""
+  },
+  "src/assets.rs": {
+    "mtime": 1797547402.8562582,
+    "seen": 1797566131.5540512,
+    "ast_hash": "fddb5898b92be5562dc3b3eefe63070c",
+    "semantic_hash": ""
+  },
+  "src/auth.rs": {
+    "mtime": 1797542460.2863312,
+    "seen": 1797543085.126634,
+    "ast_hash": "6e1376935c8e4fd3846116e424237c6a",
+    "semantic_hash": ""
+  },
+  "src/config.rs": {
+    "mtime": 1797542411.8016284,
+    "seen": 1797543085.126635,
+    "ast_hash": "37d23915ff97dd2dfcb3e2cb1c33290b",
+    "semantic_hash": ""
+  },
+  "src/error.rs": {
+    "mtime": 1797542411.7960317,
+    "seen": 1797543085.126636,
+    "ast_hash": "ea8b4539b675693cbe54c1c4ce8a7501",
+    "semantic_hash": ""
+  },
+  "src/jellyfin.rs": {
+    "mtime": 1797594863.5707967,
+    "seen": 1797594867.373485,
+    "ast_hash": "151bc3bfbc0614a26fac2da42c768fcb",
+    "semantic_hash": ""
+  },
+  "src/lib.rs": {
+    "mtime": 1797547402.8773978,
+    "seen": 1797566131.554055,
+    "ast_hash": "53928d922aef4b14761e090762448f12",
+    "semantic_hash": ""
+  },
+  "src/main.rs": {
+    "mtime": 1797542587.2790804,
+    "seen": 1797543085.1266382,
+    "ast_hash": "877581a1ca0d0d583d9202f53f439260",
+    "semantic_hash": ""
+  },
+  "src/state.rs": {
+    "mtime": 1797592864.0576549,
+    "seen": 1797592898.953019,
+    "ast_hash": "acfd9ef6ee5165d9055cae83c5f00228",
+    "semantic_hash": ""
+  },
+  "src/ws.rs": {
+    "mtime": 1797592864.0669253,
+    "seen": 1797592898.9530199,
+    "ast_hash": "eb5b8e20d2909ca081a09206adaaebc5",
+    "semantic_hash": ""
+  },
+  "tests/api_integration.rs": {
+    "mtime": 1797542625.1743646,
+    "seen": 1797543085.12664,
+    "ast_hash": "cc57f89140feed76aa221fb643ee5212",
+    "semantic_hash": ""
+  },
+  "web/package.json": {
+    "mtime": 1797542650.3864973,
+    "seen": 1797543085.12664,
+    "ast_hash": "2adde65762947b0fc70399c991160a09",
+    "semantic_hash": ""
+  },
+  "web/src/App.tsx": {
+    "mtime": 1797592889.3064263,
+    "seen": 1797592898.953023,
+    "ast_hash": "599b0d1590f1a4c6a91ee56fa5874580",
+    "semantic_hash": ""
+  },
+  "web/src/components/AdminPanel.tsx": {
+    "mtime": 1797542744.8155346,
+    "seen": 1797543085.126642,
+    "ast_hash": "a812ccda25aab2e6ba8727041b5582a8",
+    "semantic_hash": ""
+  },
+  "web/src/components/LibraryBrowser.tsx": {
+    "mtime": 1797592889.3132997,
+    "seen": 1797592898.953024,
+    "ast_hash": "f1499fc5b408a4dd0442ed303990b84b",
+    "semantic_hash": ""
+  },
+  "web/src/components/PlayerView.tsx": {
+    "mtime": 1797592889.3215017,
+    "seen": 1797592898.953025,
+    "ast_hash": "9e75741854e2074acdf112ae2bdbb238",
+    "semantic_hash": ""
+  },
+  "web/src/components/SetupRequired.tsx": {
+    "mtime": 1797542744.7761223,
+    "seen": 1797543085.126643,
+    "ast_hash": "2118dcb24b38b951b4442a336abbd367",
+    "semantic_hash": ""
+  },
+  "web/src/lib/api.ts": {
+    "mtime": 1797592889.2802248,
+    "seen": 1797592898.953026,
+    "ast_hash": "d0cdcd8bb18c9697abf4ee5715133f9e",
+    "semantic_hash": ""
+  },
+  "web/src/lib/discord.ts": {
+    "mtime": 1797558603.9035382,
+    "seen": 1797566131.554065,
+    "ast_hash": "c85848f9196ab14a370370f008ce5129",
+    "semantic_hash": ""
+  },
+  "web/src/lib/sync.test.ts": {
+    "mtime": 1797592889.298765,
+    "seen": 1797592898.9530282,
+    "ast_hash": "7078e01522c4955f9d76e63651b4fb99",
+    "semantic_hash": ""
+  },
+  "web/src/lib/sync.ts": {
+    "mtime": 1797592889.2891355,
+    "seen": 1797592898.9530292,
+    "ast_hash": "002bc4fafcbfc78e48c69f163a685912",
+    "semantic_hash": ""
+  },
+  "web/src/main.tsx": {
+    "mtime": 1797542744.8320503,
+    "seen": 1797543085.126647,
+    "ast_hash": "c10fd1ff88f07819fb37655ef1ffd3f1",
+    "semantic_hash": ""
+  },
+  "web/src/styles.css": {
+    "mtime": 1797542650.4269776,
+    "seen": 1797543085.126648,
+    "ast_hash": "9d2d38e0775c98858edb85277b5f1009",
+    "semantic_hash": ""
+  },
+  "web/tsconfig.json": {
+    "mtime": 1797542650.3942683,
+    "seen": 1797543085.126648,
+    "ast_hash": "9c9c2aeb9695a2a58c2cb0cc86177062",
+    "semantic_hash": ""
+  },
+  "web/vite.config.ts": {
+    "mtime": 1797547402.825006,
+    "seen": 1797566131.554069,
+    "ast_hash": "038e1312033715cd91ab516e6148343b",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1797538673.434228,
+    "seen": 1797543085.1266491,
+    "ast_hash": "7b48c99cf93a66d9036c898af1765f38",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797538673.4243627,
+    "seen": 1797543085.12665,
+    "ast_hash": "b1cf3017d75330c792b3ceb3db05f0e1",
+    "semantic_hash": ""
+  },
+  "Tri\u1ec3n Khai Discord Activity Jellyfin.md": {
+    "mtime": 1797529960.107282,
+    "seen": 1797543085.126652,
+    "ast_hash": "c1c5ab78eb440854d96670e8104b3f67",
+    "semantic_hash": ""
+  },
+  "docs/plans/2026-12-17-1536-feat-popcord-mvp-plan.md": {
+    "mtime": 1797542244.1039221,
+    "seen": 1797543085.126653,
+    "ast_hash": "18777846020e8208fd28fada2b3e5a0b",
+    "semantic_hash": ""
+  },
+  "web/index.html": {
+    "mtime": 1797547402.8421555,
+    "seen": 1797566131.554074,
+    "ast_hash": "55c5dafd4476fec4f067bcb8d0b197be",
+    "semantic_hash": ""
+  },
+  "web/package-lock.json": {
+    "mtime": 1797542790.593498,
+    "seen": 1797543085.126654,
+    "ast_hash": "66998df395ce167f7e8dea5b97d7b1e2",
+    "semantic_hash": ""
+  }
+}
